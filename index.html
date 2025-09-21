@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTC Futures Trading | Platform Professional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #0a0e17;
+            --secondary-bg: #131a29;
+            --card-bg: #1a2235;
+            --accent-color: #3a86ff;
+            --positive-color: #00d395;
+            --negative-color: #ff5470;
+            --text-primary: #ffffff;
+            --text-secondary: #8b9bb4;
+            --border-color: #2a3245;
+            --header-height: 70px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--secondary-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: var(--header-height);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent-color), #6c5ce7);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(to right, #ffffff, var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+        
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--text-primary);
+        }
+        
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -25px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent-color);
+            border-radius: 3px 3px 0 0;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-color), #6c5ce7);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(58, 134, 255, 0.2);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: radial-gradient(circle at top right, rgba(58, 134, 255, 0.1), transparent 40%),
+                        radial-gradient(circle at bottom left, rgba(0, 211, 149, 0.1), transparent 40%);
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero-text h2 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero-text p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+        
+        .hero-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .trading-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .trading-pair {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .trading-pair-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #f7931a, #f2a900);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .trading-pair-info h3 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .trading-pair-info p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .price-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .price {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .change {
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .change.positive {
+            color: var(--positive-color);
+        }
+        
+        .change.negative {
+            color: var(--negative-color);
+        }
+        
+        .chart-placeholder {
+            height: 100px;
+            background: linear-gradient(180deg, rgba(58, 134, 255, 0.2), transparent);
+            border-radius: 8px;
+            margin: 15px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chart-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: chartAnimation 3s infinite linear;
+        }
+        
+        @keyframes chartAnimation {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .trading-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: var(--secondary-bg);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .section-title p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 16px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border-color: rgba(58, 134, 255, 0.3);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent-color), #6c5ce7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+        
+        /* Deposit Section */
+        .deposit {
+            padding: 80px 0;
+        }
+        
+        .deposit-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        
+        .deposit-info {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+        }
+        
+        .deposit-info h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .info-list {
+            list-style: none;
+        }
+        
+        .info-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+        }
+        
+        .info-list li i {
+            color: var(--accent-color);
+        }
+        
+        .deposit-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+        }
+        
+        .deposit-box h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .network-selector {
+            margin-bottom: 20px;
+        }
+        
+        .network-selector label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .network-selector select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            background-color: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+        
+        .deposit-address {
+            background-color: var(--secondary-bg);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            gap: 10px;
+        }
+        
+        .address-text {
+            font-family: monospace;
+            font-size: 14px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+        }
+        
+        .copy-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background-color: #2a75f5;
+        }
+        
+        .qr-code {
+            text-align: center;
+            margin: 30px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        
+        .qr-code img {
+            width: 180px;
+            height: 180px;
+        }
+        
+        .qr-code p {
+            margin-top: 10px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .warning-box {
+            background-color: rgba(255, 84, 112, 0.1);
+            border: 1px solid var(--negative-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        
+        .warning-box h4 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--negative-color);
+            margin-bottom: 10px;
+        }
+        
+        .warning-box p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        /* Trading Pairs Section */
+        .trading-pairs {
+            padding: 80px 0;
+            background-color: var(--secondary-bg);
+        }
+        
+        .pairs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        
+        .pairs-table th {
+            background-color: var(--secondary-bg);
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .pairs-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .pairs-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .pairs-table tr:hover {
+            background-color: rgba(58, 134, 255, 0.05);
+        }
+        
+        .pair {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .pair-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f7931a, #f2a900);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        .pair-name {
+            font-weight: 500;
+        }
+        
+        .price-change.positive {
+            color: var(--positive-color);
+        }
+        
+        .price-change.negative {
+            color: var(--negative-color);
+        }
+        
+        /* Footer */
+        footer {
+            padding: 60px 0 30px;
+            background-color: var(--primary-bg);
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .footer-logo p {
+            color: var(--text-secondary);
+            max-width: 300px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--secondary-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 15px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .deposit-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-text h2 {
+                font-size: 36px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+            
+            .hero-text h2 {
+                font-size: 32px;
+            }
+            
+            .hero-actions {
+                flex-direction: column;
+            }
+            
+            .hero-actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .trading-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h1>BTC Futures</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">Beranda</a></li>
+                        <li><a href="#">Trading</a></li>
+                        <li><a href="#">Markets</a></li>
+                        <li><a href="#">Futures</a></li>
+                        <li><a href="#">Earn</a></li>
+                        <li><a href="#">Wallet</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <a href="#" class="btn btn-outline"><i class="fas fa-user"></i> Masuk</a>
+                    <a href="#" class="btn btn-primary">Daftar</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2>Trading Futures BTC dengan Leverage Tinggi</h2>
+                    <p>Platform trading futures terdepan dengan eksekusi ultra-cepat, likuiditas dalam, dan keamanan institutional untuk trader profesional.</p>
+                    <div class="hero-actions">
+                        <a href="#" class="btn btn-primary"><i class="fas fa-bolt"></i> Mulai Trading</a>
+                        <a href="#deposit" class="btn btn-outline"><i class="fas fa-wallet"></i> Deposit USDT</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="trading-card">
+                        <div class="trading-pair">
+                            <div class="trading-pair-icon">
+                                <i class="fab fa-bitcoin"></i>
+                            </div>
+                            <div class="trading-pair-info">
+                                <h3>BTC/USDT</h3>
+                                <p>Bitcoin / Tether</p>
+                            </div>
+                        </div>
+                        <div class="price-info">
+                            <div class="price">$61,382.45</div>
+                            <div class="change positive">
+                                <i class="fas fa-caret-up"></i> 2.35%
+                            </div>
+                        </div>
+                        <div class="chart-placeholder"></div>
+                        <div class="trading-actions">
+                            <button class="btn btn-primary" style="width: 100%">Buy</button>
+                            <button class="btn btn-outline" style="width: 100%">Sell</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Fitur Unggulan Platform</h2>
+                <p>Dirancang untuk trader profesional dengan tools canggih dan eksekusi tercepat di industri</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-candlestick"></i>
+                    </div>
+                    <h3>Analisis Teknikal Profesional</h3>
+                    <p>Akses ke puluhan indikator teknikal, alat drawing, dan chart trading yang dapat disesuaikan dengan preferensi Anda.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Eksekusi Ultra-Cepat</h3>
+                    <p>Eksekusi order dalam milidetik dengan engine matching yang mampu menangani 1,000,000+ order per detik.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Keamanan Institutional</h3>
+                    <p>Dana Anda diamankan dengan cold storage multi-signature dan asuransi perlindungan aset digital.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <h3>Leverage Hingga 125x</h3>
+                    <p>Trading dengan leverage tinggi hingga 125x untuk futures dengan funding rate yang kompetitif.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>Berbagai Pasar Futures</h3>
+                    <p>Akses ke futures BTC, ETH, dan altcoin lainnya dengan berbagai tanggal expiry dan contract type.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Dukungan 24/7</h3>
+                    <p>Tim support profesional siap membantu Anda 24 jam sehari, 7 hari seminggu dalam berbagai bahasa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deposit Section -->
+    <section class="deposit" id="deposit">
+        <div class="container">
+            <div class="section-title">
+                <h2>Deposit USDT</h2>
+                <p>Deposit USDT ke akun trading Anda melalui jaringan Arbitrum One</p>
+            </div>
+            <div class="deposit-container">
+                <div class="deposit-info">
+                    <h3>Informasi Deposit</h3>
+                    <ul class="info-list">
+                        <li><i class="fas fa-network-wired"></i> Jaringan: <strong>Arbitrum One</strong></li>
+                        <li><i class="fas fa-coins"></i> Tipe Aset: <strong>USDT (ERC-20)</strong></li>
+                        <li><i class="fas fa-money-bill-wave"></i> Minimum Deposit: <strong>50 USDT</strong></li>
+                        <li><i class="fas fa-database"></i> Konfirmasi Required: <strong>12 Blok</strong></li>
+                        <li><i class="fas fa-clock"></i> Estimasi Waktu: <strong>5-15 menit</strong></li>
+                        <li><i class="fas fa-hand-holding-usd"></i> Biaya Jaringan: <strong>Tergantung kondisi jaringan</strong></li>
+                    </ul>
+                    
+                    <div class="warning-box">
+                        <h4><i class="fas fa-exclamation-circle"></i> Penting!</h4>
+                        <p>Hanya kirim USDT ke alamat ini. Mengirim aset selain USDT atau melalui jaringan yang tidak didukung dapat mengakibatkan kerugian permanen.</p>
+                    </div>
+                </div>
+                
+                <div class="deposit-box">
+                    <h3>Alamat Deposit USDT</h3>
+                    
+                    <div class="network-selector">
+                        <label for="network">Pilih Jaringan</label>
+                        <select id="network">
+                            <option selected>Arbitrum One</option>
+                            <option>Ethereum (ERC-20)</option>
+                            <option>BSC (BEP-20)</option>
+                            <option>Polygon</option>
+                            <option>Solana</option>
+                        </select>
+                    </div>
+                    
+                    <p>Salin alamat di bawah ini atau scan QR code untuk deposit:</p>
+                    <div class="deposit-address">
+                        <span class="address-text" id="deposit-address">0x0dc6ae5d05cd467fbef77cca8d52cde72939313d</span>
+                        <button class="copy-btn" onclick="copyAddress()">
+                            <i class="fas fa-copy"></i> Salin
+                        </button>
+                    </div>
+                    
+                    <div class="qr-code">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=0x0dc6ae5d05cd467fbef77cca8d52cde72939313d" alt="QR Code Deposit">
+                        <p>Scan untuk Deposit</p>
+                    </div>
+                    
+                    <div class="warning-box">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Peringatan Keamanan</h4>
+                        <p>Selalu verifikasi alamat deposit langsung di platform trading Anda sebelum melakukan transfer. Waspada terhadap phishing dan scam.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trading Pairs Section -->
+    <section class="trading-pairs">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pasar Futures Terpopuler</h2>
+                <p>Trade berbagai futures contract dengan leverage tinggi dan likuiditas dalam</p>
+            </div>
+            
+            <table class="pairs-table">
+                <thead>
+                    <tr>
+                        <th>Pair</th>
+                        <th>Harga</th>
+                        <th>24h Change</th>
+                        <th>24h Volume</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="pair">
+                                <div class="pair-icon" style="background: linear-gradient(135deg, #f7931a, #f2a900);">
+                                    <i class="fab fa-bitcoin"></i>
+                                </div>
+                                <span class="pair-name">BTC/USDT</span>
+                            </div>
+                        </td>
+                        <td>$61,382.45</td>
+                        <td class="price-change positive">+2.35%</td>
+                        <td>$28.5B</td>
+                        <td><button class="btn btn-primary">Trade</button></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="pair">
+                                <div class="pair-icon" style="background: linear-gradient(135deg, #627eea, #a6b0c3);">
+                                    <i class="fab fa-ethereum"></i>
+                                </div>
+                                <span class="pair-name">ETH/USDT</span>
+                            </div>
+                        </td>
+                        <td>$3,405.67</td>
+                        <td class="price-change positive">+1.82%</td>
+                        <td>$14.2B</td>
+                        <td><button class="btn btn-primary">Trade</button></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="pair">
+                                <div class="pair-icon" style="background: linear-gradient(135deg, #00d395, #00b585);">
+                                    <i class="fas fa-coins"></i>
+                                </div>
+                                <span class="pair-name">SOL/USDT</span>
+                            </div>
+                        </td>
+                        <td>$142.89</td>
+                        <td class="price-change negative">-0.75%</td>
+                        <td>$3.5B</td>
+                        <td><button class="btn btn-primary">Trade</button></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="pair">
+                                <div class="pair-icon" style="background: linear-gradient(135deg, #d32f2f, #f44336);">
+                                    <i class="fas fa-fire"></i>
+                                </div>
+                                <span class="pair-name">BNB/USDT</span>
+                            </div>
+                        </td>
+                        <td>$585.32</td>
+                        <td class="price-change positive">+0.92%</td>
+                        <td>$1.8B</td>
+                        <td><button class="btn btn-primary">Trade</button></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="pair">
+                                <div class="pair-icon" style="background: linear-gradient(135deg, #08a0e9, #0f5d8c);">
+                                    <i class="fas fa-water"></i>
+                                </div>
+                                <span class="pair-name">XRP/USDT</span>
+                            </div>
+                        </td>
+                        <td>$0.5423</td>
+                        <td class="price-change negative">-0.32%</td>
+                        <td>$1.2B</td>
+                        <td><button class="btn btn-primary">Trade</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h1>BTC Futures</h1>
+                    </div>
+                    <p>Platform trading futures cryptocurrency terdepan dengan tools profesional untuk trader serius.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Produk</h4>
+                    <ul>
+                        <li><a href="#">Futures Trading</a></li>
+                        <li><a href="#">Spot Trading</a></li>
+                        <li><a href="#">Earn Products</a></li>
+                        <li><a href="#">Launchpad</a></li>
+                        <li><a href="#">NFT Marketplace</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Layanan</h4>
+                    <ul>
+                        <li><a href="#">Dukungan 24/7</a></li>
+                        <li><a href="#">API Documentation</a></li>
+                        <li><a href="#">Trading Tools</a></li>
+                        <li><a href="#">Affiliate Program</a></li>
+                        <li><a href="#">Status System</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Perusahaan</h4>
+                    <ul>
+                        <li><a href="#">Tentang Kami</a></li>
+                        <li><a href="#">Karir</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                        <li><a href="#">Syarat & Ketentuan</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 BTC Futures Trading. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fungsi untuk menyalin alamat deposit
+        function copyAddress() {
+            const address = document.getElementById('deposit-address');
+            const textArea = document.createElement('textarea');
+            textArea.value = address.textContent;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            
+            // Ubah teks tombol sementara
+            const button = event.currentTarget;
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-check"></i> Tersalin!';
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+            }, 2000);
+        }
+        
+        // Animasi scroll halus untuk tautan navigasi
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Simulasi perubahan harga
+        function updatePrices() {
+            const changes = document.querySelectorAll('.price-change');
+            const prices = document.querySelectorAll('.price');
+            
+            changes.forEach(change => {
+                const isPositive = change.classList.contains('positive');
+                const changeValue = parseFloat(change.textContent.replace(/[+-]/g, ''));
+                const randomChange = (Math.random() * 0.4) - 0.2;
+                const newChange = changeValue + randomChange;
+                
+                if (newChange >= 0) {
+                    change.innerHTML = '<i class="fas fa-caret-up"></i> ' + newChange.toFixed(2) + '%';
+                    change.className = 'price-change positive';
+                } else {
+                    change.innerHTML = '<i class="fas fa-caret-down"></i> ' + Math.abs(newChange).toFixed(2) + '%';
+                    change.className = 'price-change negative';
+                }
+            });
+            
+            // Update harga BTC
+            const btcPrice = parseFloat(prices[0].textContent.replace('$', '').replace(',', ''));
+            const btcChange = parseFloat(document.querySelectorAll('.price-change')[0].textContent.replace(/[^\d.-]/g, ''));
+            const newBtcPrice = btcPrice * (1 + (btcChange/100));
+            prices[0].textContent = '$' + newBtcPrice.toLocaleString('en-US', {maximumFractionDigits: 2});
+        }
+        
+        // Update harga setiap 10 detik
+        setInterval(updatePrices, 10000);
+    </script>
+</body>
+</html>
